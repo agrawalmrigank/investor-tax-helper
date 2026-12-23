@@ -6,3 +6,13 @@ Trades,Data,Order,Stocks,USD,AAPL,"2026-03-02, 11:00:00",-10,120,120,1200,-1.2,-
 Trades,Data,Order,Stocks,EUR,SAP,"2026-01-05, 09:15:00",5,200,200,-1000,-5,1005,0,0,O
 Trades,Data,Order,Stocks,EUR,SAP,"2026-03-02, 09:45:00",-5,220,220,1100,-5,-1005,90,0,C
 Trades,SubTotal,,Stocks,USD,AAPL,,0,,,200,-2.2,0,197.8,0,
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2026-02-12,AAPL(US0378331005) Cash Dividend USD 1.20 per Share (Ordinary Dividend),12
+Dividends,Data,Total,,,12
+Dividends,Data,EUR,2026-02-12,SAP(DE0007164600) Cash Dividend EUR 4.00 per Share (Ordinary Dividend),20
+Dividends,Data,Total,,,20
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2026-02-12,AAPL(US0378331005) Cash Dividend USD 1.20 per Share - US Tax,-1.8,
+Withholding Tax,Data,Total,,,-1.8,
+Withholding Tax,Data,EUR,2026-02-12,SAP(DE0007164600) Cash Dividend EUR 4.00 per Share - DE Tax,-5.27,
+Withholding Tax,Data,Total,,,-5.27,

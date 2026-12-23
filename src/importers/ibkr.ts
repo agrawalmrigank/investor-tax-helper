@@ -8,6 +8,15 @@ export type BrokerTrade = {
   fee: number
 }
 
+export type BrokerCash = {
+  kind: 'dividend' | 'tax'
+  symbol: string
+  country: string
+  currency: string
+  date: string
+  amount: number
+}
+
 // Splits one CSV line, keeping commas that are inside quotes.
 function splitLine(line: string): string[] {
   const cells: string[] = []
@@ -33,22 +42,32 @@ function toNumber(text: string): number {
   return value
 }
 
-export function readIbkr(csv: string): BrokerTrade[] {
-  const found: { time: string; trade: BrokerTrade }[] = []
+// Finds the rows of one section. Each row looks up its cells by column name.
+function readSection(csv: string, section: string) {
+  const rows: ((name: string) => string)[] = []
   let header: string[] = []
 
   for (const line of csv.split(/\r?\n/)) {
     const cells = splitLine(line)
-    if (cells[0] !== 'Trades') continue
+    if (cells[0] !== section) continue
     if (cells[1] === 'Header') header = cells
+    if (cells[1] !== 'Data') continue
 
-    const get = (name: string) => {
-      const index = header.indexOf(name)
+    const columns = header
+    rows.push((name) => {
+      const index = columns.indexOf(name)
       if (index === -1) throw new Error('Missing column: ' + name)
       return cells[index] ?? ''
-    }
+    })
+  }
 
-    if (cells[1] !== 'Data') continue
+  return rows
+}
+
+export function readIbkr(csv: string): BrokerTrade[] {
+  const found: { time: string; trade: BrokerTrade }[] = []
+
+  for (const get of readSection(csv, 'Trades')) {
     if (get('DataDiscriminator') !== 'Order') continue
     if (get('Asset Category') !== 'Stocks') continue
 
@@ -71,4 +90,39 @@ export function readIbkr(csv: string): BrokerTrade[] {
   // Oldest first, so the share matching works.
   found.sort((a, b) => a.time.localeCompare(b.time))
   return found.map((item) => item.trade)
+}
+
+function readCash(csv: string, section: string, kind: BrokerCash['kind']): BrokerCash[] {
+  const found: BrokerCash[] = []
+
+  for (const get of readSection(csv, section)) {
+    // Total rows have no date.
+    if (get('Date') === '') continue
+
+    // Descriptions start like "AAPL(US0378331005)". The first two letters
+    // of the code in brackets are the company's country.
+    const description = get('Description')
+    const match = /^([^(]+)\(([A-Z]{2})[A-Z0-9]{10}\)/.exec(description)
+    if (!match) throw new Error('Could not read this line: ' + description)
+
+    const amount = toNumber(get('Amount'))
+    found.push({
+      kind,
+      symbol: match[1].trim(),
+      country: match[2],
+      currency: get('Currency'),
+      date: get('Date'),
+      // IBKR shows tax as a minus. We store tax paid as a plus.
+      amount: kind === 'tax' ? -amount : amount,
+    })
+  }
+
+  return found
+}
+
+export function readIbkrCash(csv: string): BrokerCash[] {
+  return [
+    ...readCash(csv, 'Dividends', 'dividend'),
+    ...readCash(csv, 'Withholding Tax', 'tax'),
+  ]
 }

@@ -4,11 +4,15 @@ export type Trade = {
   type: 'buy' | 'sell'
   shares: Decimal.Value
   priceEur: Decimal.Value
+  date?: string
 }
 
-export function calculateGain(trades: Trade[]): Decimal {
+export type Sale = { date: string; gain: Decimal }
+
+// Matches each sale to the oldest shares, and gives the gain for each sale.
+export function matchSales(trades: Trade[]): Sale[] {
   const lots: { shares: Decimal; priceEur: Decimal.Value }[] = []
-  let gain = new Decimal(0)
+  const sales: Sale[] = []
 
   for (const trade of trades) {
     if (trade.type === 'buy') {
@@ -16,6 +20,7 @@ export function calculateGain(trades: Trade[]): Decimal {
       continue
     }
 
+    let gain = new Decimal(0)
     let left = new Decimal(trade.shares)
     while (left.greaterThan(0)) {
       const oldest = lots[0]
@@ -29,7 +34,12 @@ export function calculateGain(trades: Trade[]): Decimal {
       oldest.shares = oldest.shares.minus(used)
       if (oldest.shares.isZero()) lots.shift()
     }
+    sales.push({ date: trade.date ?? '', gain })
   }
 
-  return gain
+  return sales
+}
+
+export function calculateGain(trades: Trade[]): Decimal {
+  return matchSales(trades).reduce((sum, sale) => sum.plus(sale.gain), new Decimal(0))
 }

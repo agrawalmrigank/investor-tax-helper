@@ -5,6 +5,7 @@ test('charges flat tax and solidarity surcharge above the allowance', () => {
   expect(germanTax(2000, { filing: 'single', churchRate: 0 })).toEqual({
     allowanceUsed: 1000,
     taxable: 1000,
+    foreignTaxUsed: 0,
     flatTax: 250,
     solidarity: 13.75,
     churchTax: 0,
