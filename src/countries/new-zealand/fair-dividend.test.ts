@@ -29,6 +29,6 @@ test('shares bought during the year do not count', () => {
 
 test('a missing price shows an error', () => {
   expect(() => fairDividend(2026, [buy('2024-05-01', 100)], {})).toThrow(
-    'Missing the 31 March price for AAPL',
+    'Missing the 2025-03-31 price for AAPL',
   )
 })
