@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { calculate, type Files } from './calculate'
+import { calculate, type Answer, type EtfAnswers, type Files } from './calculate'
 import type { GermanSettings } from './countries/germany/tax'
-import type { GermanYear } from './countries/germany/year'
-import ibkrSample from './importers/sample-ibkr.csv?raw'
-import tradeRepublicSample from './importers/sample-trade-republic.csv?raw'
-
-const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+import { demoEtfs, demoFiles } from './demo'
+import { EtfDetails } from './EtfDetails'
+import { Result } from './Result'
 
 function FileBox(props: { label: string; loaded: boolean; onText: (text: string) => void }) {
   return (
@@ -24,54 +22,25 @@ function FileBox(props: { label: string; loaded: boolean; onText: (text: string)
   )
 }
 
-function Result({ result }: { result: GermanYear }) {
-  const etfs = result.etfSales + result.etfPayouts + result.etfYearlyAmount
-  const rows: [string, number][] = [
-    ['Gains from shares', result.shareGains],
-    ['Losses from shares', -result.shareLosses],
-    ['Dividends', result.dividends],
-    ['Interest', result.interest],
-    ['ETFs, after the tax-free part', etfs],
-    ['Tax-free allowance used', -result.tax.allowanceUsed],
-    ['German tax for the year', result.tax.total],
-    ['German tax already taken', -result.germanTaxWithheld],
-  ]
-
-  let headline = 'Nothing left to pay'
-  if (result.leftToPay > 0) headline = 'Left to pay: ' + euros.format(result.leftToPay)
-  if (result.leftToPay < 0) headline = 'You could get back ' + euros.format(-result.leftToPay)
-
-  return (
-    <section className="card">
-      <h2>{headline}</h2>
-      <table>
-        <tbody>
-          {rows
-            .filter(([, amount]) => amount !== 0)
-            .map(([label, amount]) => (
-              <tr key={label}>
-                <td>{label}</td>
-                <td>{euros.format(amount)}</td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
-    </section>
-  )
-}
-
 export default function App() {
   const [files, setFiles] = useState<Files>({})
   const [year, setYear] = useState(2026)
   const [filing, setFiling] = useState<GermanSettings['filing']>('single')
   const [churchRate, setChurchRate] = useState<GermanSettings['churchRate']>(0)
+  const [shareLoss, setShareLoss] = useState('')
+  const [otherLoss, setOtherLoss] = useState('')
+  const [etfAnswers, setEtfAnswers] = useState<EtfAnswers>({})
 
   // This runs again every time a file or an answer changes.
-  let result: GermanYear | undefined
+  const before = {
+    shareLoss: Math.max(0, Number(shareLoss)),
+    otherLoss: Math.max(0, Number(otherLoss)),
+  }
+  let answer: Answer | undefined
   let problem = ''
   if (files.ibkr || files.tradeRepublic) {
     try {
-      result = calculate(files, year, { filing, churchRate })
+      answer = calculate(files, year, { filing, churchRate }, etfAnswers, before)
     } catch (error) {
       problem = error instanceof Error ? error.message : 'Something went wrong'
     }
@@ -97,7 +66,12 @@ export default function App() {
             onText={(tradeRepublic) => setFiles((old) => ({ ...old, tradeRepublic }))}
           />
         </div>
-        <button onClick={() => setFiles({ ibkr: ibkrSample, tradeRepublic: tradeRepublicSample })}>
+        <button
+          onClick={() => {
+            setFiles(demoFiles)
+            setEtfAnswers(demoEtfs)
+          }}
+        >
           Try it with made-up files
         </button>
       </section>
@@ -136,10 +110,62 @@ export default function App() {
             </select>
           </label>
         </div>
+        <details>
+          <summary>I have losses from earlier years</summary>
+          <div className="row">
+            <label>
+              From shares (€)
+              <input
+                type="number"
+                min="0"
+                step="any"
+                value={shareLoss}
+                onChange={(event) => setShareLoss(event.target.value)}
+              />
+            </label>
+            <label>
+              Other losses (€)
+              <input
+                type="number"
+                min="0"
+                step="any"
+                value={otherLoss}
+                onChange={(event) => setOtherLoss(event.target.value)}
+              />
+            </label>
+          </div>
+        </details>
       </section>
 
+      {answer && answer.etfs.length > 0 && (
+        <section className="card">
+          <h2>3. Your ETFs</h2>
+          <p className="small">
+            The yearly ETF tax needs prices that aren’t in your files. You can find them on your
+            ETF’s website. Use euros for one unit.
+          </p>
+          {answer.etfs.map((etf) => (
+            <EtfDetails
+              key={etf.symbol}
+              etf={etf}
+              answer={etfAnswers[etf.symbol]}
+              onChange={(changed) => setEtfAnswers((old) => ({ ...old, [etf.symbol]: changed }))}
+            />
+          ))}
+          {!answer.result && <p className="note">Fill in the ETF prices to see your result.</p>}
+        </section>
+      )}
+
       {problem && <p className="problem">{problem}</p>}
-      {result && <Result result={result} />}
+      {answer?.result && (
+        <Result
+          year={year}
+          result={answer.result}
+          lines={answer.lines}
+          notes={answer.notes}
+          earlierLosses={before.shareLoss + before.otherLoss}
+        />
+      )}
 
       <p className="small">
         Beta: not yet tested on real accounts. This is an estimate, not tax advice.

@@ -4,7 +4,7 @@
   --page: #f4f6f8;
   --card: #ffffff;
   --line: #d9dfe6;
-  --accent: #0b6b57;
+  --accent: #1f4fa3;
   --on-accent: #ffffff;
   --problem: #b3261e;
   color-scheme: light dark;
@@ -16,11 +16,11 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #e8edf2;
-    --soft: #a3afbd;
+    --soft: #20446c;
     --page: #12171d;
     --card: #1b222a;
     --line: #333d48;
-    --accent: #5fd0b5;
+    --accent: #8fb8ff;
     --on-accent: #0c1f1a;
     --problem: #ff9c94;
   }
@@ -105,13 +105,17 @@ label {
 }
 
 select,
+input[type="number"],
 button {
   padding: 10px 12px;
   font: inherit;
   border-radius: 8px;
 }
 
-select {
+select,
+input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
   color: var(--text);
   background: var(--card);
   border: 1px solid var(--line);
@@ -137,7 +141,37 @@ td {
 
 td:last-child {
   text-align: right;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.etf {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+details {
+  margin-top: 16px;
+}
+
+summary {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  background: var(--page);
 }
 
 .problem {

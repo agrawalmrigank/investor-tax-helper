@@ -1,0 +1,4 @@
+"datetime","date","account_type","category","type","asset_class","name","symbol","shares","price","amount","fee","tax","currency"
+"2025-01-15T09:15:02Z","2025-01-15","DEFAULT","TRADING","BUY","FUND","Made-up World ETF","IE00EXAMPLE1","50","100","-5000.00","-1.00","","EUR"
+"2026-02-03T10:00:00Z","2026-02-03","DEFAULT","TRADING","BUY","STOCK","Made-up Solar AG","DE000EXAMPL1","10","100","-1000.00","-1.00","","EUR"
+"2026-05-04T14:01:09Z","2026-05-04","DEFAULT","TRADING","SELL","STOCK","Made-up Solar AG","DE000EXAMPL1","-10","400","4000.00","-1.00","-543.32","EUR"

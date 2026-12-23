@@ -1,0 +1,11 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Made-up demo file
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,Comm/Fee
+Trades,Data,Order,Stocks,USD,NOVA,"2026-01-12, 10:30:00",20,150,-1
+Trades,Data,Order,Stocks,USD,NOVA,"2026-09-14, 11:00:00",-20,100,-1
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2026-06-15,NOVA(US0000000001) Cash Dividend USD 2.00 per Share (Ordinary Dividend),40
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2026-06-15,NOVA(US0000000001) Cash Dividend USD 2.00 per Share - US Tax,-6,
+Interest,Header,Currency,Date,Description,Amount
+Interest,Data,EUR,2026-07-03,EUR Credit Interest for Jun-2026,12
