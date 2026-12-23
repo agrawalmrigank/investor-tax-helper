@@ -18,7 +18,7 @@ export type BrokerCash = {
 }
 
 // Splits one CSV line, keeping commas that are inside quotes.
-function splitLine(line: string): string[] {
+export function splitLine(line: string): string[] {
   const cells: string[] = []
   let cell = ''
   let quoted = false
@@ -34,7 +34,7 @@ function splitLine(line: string): string[] {
   return [...cells, cell]
 }
 
-function toNumber(text: string): number {
+export function toNumber(text: string): number {
   const value = Number(text.replaceAll(',', ''))
   if (text.trim() === '' || Number.isNaN(value)) {
     throw new Error('Expected a number but found "' + text + '"')
