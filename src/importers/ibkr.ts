@@ -43,7 +43,7 @@ function toNumber(text: string): number {
 }
 
 // Finds the rows of one section. Each row looks up its cells by column name.
-function readSection(csv: string, section: string) {
+export function readSection(csv: string, section: string) {
   const rows: ((name: string) => string)[] = []
   let header: string[] = []
 

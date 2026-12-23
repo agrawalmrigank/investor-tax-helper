@@ -58,7 +58,7 @@ test('does not take share losses off dividends', () => {
 
 test('uses share losses from earlier years on share gains', () => {
   const trades = [trade('buy', '2026-02-02', 100), trade('sell', '2026-06-01', 400)]
-  const result = germanYear(2026, trades, [], {}, single, 1500)
+  const result = germanYear(2026, trades, [], {}, single, {}, { shareLoss: 1500 })
   expect(result.shareLossToCarry).toBe(0)
   expect(result.tax.taxable).toBe(500)
 })
