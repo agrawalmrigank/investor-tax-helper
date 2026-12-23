@@ -11,6 +11,7 @@ export type GermanYear = {
   shareLosses: number
   shareLossToCarry: number
   dividends: number
+  interest: number
   // ETF amounts are what counts for tax, after the tax-free part.
   etfSales: number
   etfPayouts: number
@@ -18,6 +19,8 @@ export type GermanYear = {
   otherLossToCarry: number
   germanTaxWithheld: number
   tax: GermanTax
+  // Below zero means money back.
+  leftToPay: number
 }
 
 // Most of Germany's tax treaties let you count up to 15% of a dividend.
@@ -58,21 +61,27 @@ export function germanYear(
   }
 
   let dividends = new Decimal(0)
+  let interest = new Decimal(0)
   let etfPayouts = new Decimal(0)
   let germanTaxWithheld = new Decimal(0)
   const abroad: Record<string, { dividends: Decimal; tax: Decimal }> = {}
   for (const item of cash.filter(inYear)) {
     const amount = toEur(item.amount, rateFor(item.currency, item.date, usdRates))
     const fund = funds[item.symbol]
+
+    if (item.kind === 'interest') {
+      interest = interest.plus(amount)
+      continue
+    }
+    if (item.kind === 'germanTax' || (item.kind === 'tax' && item.country === 'DE')) {
+      germanTaxWithheld = germanTaxWithheld.plus(amount)
+      continue
+    }
     if (item.kind === 'dividend') {
       if (fund) etfPayouts = etfPayouts.plus(amount.times(1 - TAX_FREE[fund.kind]))
       else dividends = dividends.plus(amount)
     }
 
-    if (item.country === 'DE') {
-      if (item.kind === 'tax') germanTaxWithheld = germanTaxWithheld.plus(amount)
-      continue
-    }
     const company = (abroad[item.symbol] ??= { dividends: new Decimal(0), tax: new Decimal(0) })
     if (item.kind === 'dividend') company.dividends = company.dividends.plus(amount)
     else company.tax = company.tax.plus(amount)
@@ -89,21 +98,25 @@ export function germanYear(
   // Other losses, such as from ETFs, reduce all investment income.
   const income = Decimal.max(shareResult, 0)
     .plus(dividends)
+    .plus(interest)
     .plus(etfSales)
     .plus(etfPayouts)
     .plus(etfYearlyAmount)
     .minus(before.otherLoss ?? 0)
+  const tax = germanTax(income, settings, foreignTax)
 
   return {
     shareGains: cents(shareGains),
     shareLosses: cents(shareLosses),
     shareLossToCarry: cents(Decimal.max(shareResult.negated(), 0)),
     dividends: cents(dividends),
+    interest: cents(interest),
     etfSales: cents(etfSales),
     etfPayouts: cents(etfPayouts),
     etfYearlyAmount: cents(etfYearlyAmount),
     otherLossToCarry: cents(Decimal.max(income.negated(), 0)),
     germanTaxWithheld: cents(germanTaxWithheld),
-    tax: germanTax(income, settings, foreignTax),
+    tax,
+        leftToPay: cents(new Decimal(tax.total).minus(germanTaxWithheld)),
   }
 }

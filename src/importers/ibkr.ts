@@ -9,7 +9,7 @@ export type BrokerTrade = {
 }
 
 export type BrokerCash = {
-  kind: 'dividend' | 'tax'
+  kind: 'dividend' | 'interest' | 'tax' | 'germanTax'
   symbol: string
   country: string
   currency: string
@@ -97,7 +97,7 @@ function readCash(csv: string, section: string, kind: BrokerCash['kind']): Broke
 
   for (const get of readSection(csv, section)) {
     // Total rows have no date.
-    if (get('Date') === '') continue
+    if (get('Date') === '' || get('Description').includes('Credit Interest')) continue
 
     // Descriptions start like "AAPL(US0378331005)". The first two letters
     // of the code in brackets are the company's country.

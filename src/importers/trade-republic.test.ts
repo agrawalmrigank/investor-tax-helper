@@ -22,7 +22,7 @@ test('reads dividends, tax and ETFs', () => {
   const cash = readTradeRepublicCash(sample)
   expect(cash.map((item) => [item.kind, item.amount])).toEqual([
     ['dividend', 8],
-    ['tax', 2.11],
+    ['germanTax', 2.11],
   ])
   expect(readTradeRepublicEtfs(sample)).toEqual(['IE00EXAMPLE1'])
 })

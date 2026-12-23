@@ -58,18 +58,30 @@ export function readTradeRepublicCash(csv: string): BrokerCash[] {
   const found: BrokerCash[] = []
 
   for (const get of readRows(csv)) {
-    if (get('category') !== 'CASH' || get('type') !== 'DIVIDEND') continue
+    const isSale = get('category') === 'TRADING' && get('type') === 'SELL'
+    const isDividend = get('category') === 'CASH' && get('type') === 'DIVIDEND'
+    const isInterest = get('category') === 'CASH' && get('type') === 'INTEREST_PAYMENT'
+    if (!isSale && !isDividend && !isInterest) continue
 
+    const country = get('symbol').slice(0, 2)
     const shared = {
-      symbol: get('symbol'),
-      country: get('symbol').slice(0, 2),
+      symbol: get('symbol') || 'cash',
+      country,
       currency: get('currency'),
       date: get('date'),
     }
-    found.push({ ...shared, kind: 'dividend', amount: toNumber(get('amount')) })
+    const amount = toNumber(get('amount'))
+    if (isDividend) found.push({ ...shared, kind: 'dividend', amount })
+    if (isInterest) found.push({ ...shared, kind: 'interest', amount })
 
-    const tax = numberOrZero(get('tax'))
-    if (tax !== 0) found.push({ ...shared, kind: 'tax', amount: 0 - tax })
+    // The file has one tax number. For a foreign company's dividend, we count
+    // the first 15% as foreign tax. Everything else is German tax.
+    const tax = 0 - numberOrZero(get('tax'))
+    const isForeign = isDividend && get('asset_class') === 'STOCK' && country !== 'DE'
+    const foreign = isForeign ? Math.min(tax, Math.round(amount * 15) / 100) : 0
+    const german = Math.round((tax - foreign) * 100) / 100
+    if (foreign !== 0) found.push({ ...shared, kind: 'tax', amount: foreign })
+    if (german !== 0) found.push({ ...shared, kind: 'germanTax', amount: german })
   }
 
   return found
