@@ -23,7 +23,7 @@ export function sharesOn(day: string, trades: NzTrade[]): Record<string, Decimal
 }
 
 // Taxable income is 5% of what your shares were worth when the year began.
-// Shares bought and sold inside the same year need an extra rule, added next.
+// Shares bought and sold inside the same year are handled in quick-sale.ts.
 export function fairDividend(
   taxYear: number,
   trades: NzTrade[],
