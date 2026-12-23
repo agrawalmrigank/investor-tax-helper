@@ -1,6 +1,6 @@
 # Investor Tax Helper
 
-Two brokers, one German tax result.
+Two brokers, one German tax result. Now with New Zealand too.
 
 **[Try the live app](https://agrawalmrigank.github.io/investor-tax-helper/)** and click "Try it with made-up files". You don't need an account.
 
@@ -29,6 +29,14 @@ I'm a student in New Zealand who wants to work in finance technology in Europe. 
 - Shows the lines for the German tax forms (Anlage KAP and KAP-INV) for the IBKR account
 - Saves the result as a CSV
 
+For New Zealand (tax year 2026, IBKR only):
+
+- Checks if your foreign shares ever cost more than NZ$50,000, which is when the Foreign Investment Fund (FIF) rules start
+- Works out the income with both the Fair Dividend Rate and Comparative Value, and uses the lower one
+- Includes the quick sale rule for shares bought and sold in the same year
+- Converts to New Zealand dollars with Inland Revenue's monthly rates
+- Takes off foreign tax you already paid
+
 ## Privacy
 
 Your files stay on your computer. All the work happens in your browser, and there is no server.
@@ -40,8 +48,9 @@ Your files stay on your computer. All the work happens in your browser, and ther
 | `src/importers` | Turns each broker's file into the same simple list of trades |
 | `src/engine` | Matches sales to purchases and converts currencies |
 | `src/countries/germany` | Applies the German tax rules |
+| `src/countries/new-zealand` | Applies the New Zealand tax rules |
 
-The tax rules are kept apart from the rest, so another country can be added later.
+The tax rules are kept apart from the rest, so each country has its own folder.
 
 Built with TypeScript, React and Vite. The tests run before every update, and the app goes online only if they pass.
 
@@ -57,12 +66,20 @@ This is a beta. It has been tested on made-up files, not on real accounts.
 - Trade Republic gives one tax number for each dividend, so the app estimates the foreign part
 - Form line numbers are from the 2025 forms
 
+For New Zealand:
+
+- Only tax year 2026 (1 April 2025 to 31 March 2026). A 2026 bill would raise the NZ$50,000 limit for later years
+- The file must show every purchase of shares you still held, and none from before April 2020
+- Gains from sales are not included when your shares cost NZ$50,000 or less
+- Australian shares, which are often outside the FIF rules, are not picked out
+- When part of a holding is sold, the oldest shares go first in the cost check. Inland Revenue's guide doesn't say which ones should
+
 The result is an estimate, not tax advice.
 
 ## Next
 
 - Test with real broker files
-- Add New Zealand's foreign investment (FIF) rules
+- Read more than one IBKR file, for people who have a file for each year
 
 ## Run it yourself
 

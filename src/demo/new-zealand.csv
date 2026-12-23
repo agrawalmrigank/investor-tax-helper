@@ -1,0 +1,10 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Made-up demo file
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,Comm/Fee
+Trades,Data,Order,Stocks,USD,ORCA,"2024-06-10, 10:30:00",200,180,-1
+Trades,Data,Order,Stocks,USD,LYNX,"2025-06-16, 10:30:00",20,100,-1
+Trades,Data,Order,Stocks,USD,LYNX,"2025-09-15, 11:00:00",-20,130,-1
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2025-08-15,ORCA(US0000000002) Cash Dividend USD 2.00 per Share (Ordinary Dividend),400
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2025-08-15,ORCA(US0000000002) Cash Dividend USD 2.00 per Share - US Tax,-60,
