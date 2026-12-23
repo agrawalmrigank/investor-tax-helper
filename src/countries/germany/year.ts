@@ -11,6 +11,7 @@ export type GermanYear = {
   shareLosses: number
   shareLossToCarry: number
   dividends: number
+  foreignTax: number
   interest: number
   // ETF amounts are what counts for tax, after the tax-free part.
   etfSales: number
@@ -110,6 +111,7 @@ export function germanYear(
     shareLosses: cents(shareLosses),
     shareLossToCarry: cents(Decimal.max(shareResult.negated(), 0)),
     dividends: cents(dividends),
+    foreignTax: cents(foreignTax),
     interest: cents(interest),
     etfSales: cents(etfSales),
     etfPayouts: cents(etfPayouts),
