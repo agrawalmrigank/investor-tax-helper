@@ -6,6 +6,8 @@ Two brokers, one German tax result. Now with New Zealand too.
 
 ![The app showing a tax result for two brokers](docs/screenshot.png)
 
+![The New Zealand page showing which rules apply and the tax left to pay](docs/new-zealand.png)
+
 ## The problem
 
 Some investors in Germany use both Trade Republic and Interactive Brokers (IBKR). Trade Republic takes German tax off for them. IBKR doesn't, so they have to work it out and fill in the tax form themselves.

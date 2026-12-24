@@ -76,6 +76,12 @@ export function NewZealand() {
             onChange={(event) => setIncome(event.target.value)}
           />
         </label>
+        {file && income === '' && (
+          <p className="note">
+            Add your other income, or type 0 if you had none. Your tax rate depends on it, so the
+            result may be too low without it.
+          </p>
+        )}
       </section>
 
       {answer && answer.questions.length > 0 && (
