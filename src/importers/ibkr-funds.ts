@@ -8,5 +8,6 @@ export function readIbkrEtfs(csv: string): string[] {
     // One ETF can have several symbols, separated by commas.
     symbols.push(...get('Symbol').split(',').map((symbol) => symbol.trim()))
   }
-  return symbols
+  // The same ETF can be in several files.
+  return [...new Set(symbols)]
 }

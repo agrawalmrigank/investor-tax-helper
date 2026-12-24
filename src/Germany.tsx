@@ -39,6 +39,7 @@ export function Germany() {
         <div className="row">
           <FileBox
             label="IBKR"
+            several
             loaded={!!files.ibkr}
             onText={(ibkr) => setFiles((old) => ({ ...old, ibkr }))}
           />
@@ -48,6 +49,10 @@ export function Germany() {
             onText={(tradeRepublic) => setFiles((old) => ({ ...old, tradeRepublic }))}
           />
         </div>
+        <p className="small">
+          One IBKR file for each year? Choose them all together: hold Cmd (Mac) or Ctrl (Windows)
+          while you click them.
+        </p>
         <button
           onClick={() => {
             setFiles(demoFiles)
@@ -124,7 +129,7 @@ export function Germany() {
           <h2>3. Your ETFs</h2>
           <p className="small">
             The yearly ETF tax needs prices that aren’t in your files. You can find them on your
-            ETF’s website. Use euros for one unit.
+            ETF’s website. Use euros for one unit, adjusted for any split.
           </p>
           {answer.etfs.map((etf) => (
             <EtfDetails

@@ -42,11 +42,12 @@ export function NewZealand() {
       </p>
 
       <section className="card">
-        <h2>1. Add your file</h2>
-        <FileBox label="IBKR" loaded={!!file} onText={setFile} />
+        <h2>1. Add your files</h2>
+        <FileBox label="IBKR" several loaded={!!file} onText={setFile} />
         <p className="note">
-          The file must show every purchase of shares you still had on 1 April {TAX_YEAR - 1}, even
-          the old ones. If some are missing, the result will be wrong.
+          Your files must show every purchase of shares you still had on 1 April {TAX_YEAR - 1},
+          even the old ones. One file for each year? Choose them all together: hold Cmd (Mac) or
+          Ctrl (Windows) while you click them.
         </p>
         <button
           onClick={() => {
@@ -82,7 +83,8 @@ export function NewZealand() {
           <h2>3. Your share prices</h2>
           <p className="small">
             Your shares cost more than NZ$50,000, so the FIF rules need their prices when the year
-            began and ended. Use the closing price of one share.
+            began and ended. Use the closing price of one share. If it
+            had a split, use the adjusted price, which is what most websites show.
           </p>
           {answer.questions.map(({ symbol, currency, start, end }) => {
             const fields: [keyof TypedPrices, string][] = []

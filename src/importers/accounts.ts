@@ -7,6 +7,7 @@ import {
   type BrokerTrade,
 } from './ibkr'
 import { readIbkrEtfs } from './ibkr-funds'
+import { checkPeriods } from './periods'
 import { readTradeRepublic, readTradeRepublicCash, readTradeRepublicEtfs } from './trade-republic'
 
 export type Account = {
@@ -29,7 +30,9 @@ function readIbkrInterest(csv: string): BrokerCash[] {
     }))
 }
 
+// The text can hold several files, one after the other.
 export function ibkrAccount(csv: string): Account {
+  checkPeriods(csv)
   return {
     trades: readIbkr(csv),
     cash: [...readIbkrCash(csv), ...readIbkrInterest(csv)],

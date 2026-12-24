@@ -70,7 +70,7 @@ export function NzResult(props: { year: number; result: NewZealandYear }) {
       <details>
         <summary>What this result assumes</summary>
         <ul>
-          <li>All your foreign shares are in this one IBKR file.</li>
+          <li>All your foreign shares are in the IBKR files you added.</li>
           <li>None of them are Australian shares that are outside the FIF rules.</li>
           <li>You are not a new migrant with a temporary tax exemption on foreign income.</li>
           <li>When you sell some of your shares, the oldest ones go first.</li>

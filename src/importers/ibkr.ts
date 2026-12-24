@@ -1,3 +1,5 @@
+import { applySplits, type TimedTrade } from './splits'
+
 export type BrokerTrade = {
   symbol: string
   currency: string
@@ -65,7 +67,7 @@ export function readSection(csv: string, section: string) {
 }
 
 export function readIbkr(csv: string): BrokerTrade[] {
-  const found: { time: string; trade: BrokerTrade }[] = []
+  const found: TimedTrade[] = []
 
   for (const get of readSection(csv, 'Trades')) {
     if (get('DataDiscriminator') !== 'Order') continue
@@ -86,6 +88,8 @@ export function readIbkr(csv: string): BrokerTrade[] {
       },
     })
   }
+
+  applySplits(csv, found)
 
   // Oldest first, so the share matching works.
   found.sort((a, b) => a.time.localeCompare(b.time))

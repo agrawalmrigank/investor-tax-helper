@@ -21,6 +21,8 @@ I'm a student in New Zealand who wants to work in finance technology in Europe. 
 ## What it does
 
 - Reads IBKR and Trade Republic CSV files
+- Reads several IBKR files together, such as one for each year
+- Handles share splits at IBKR
 - Matches each sale to the oldest shares, separately for each broker
 - Converts dollars to euros with the European Central Bank rate for each trade's date
 - Works out the flat tax, solidarity surcharge, church tax and tax-free allowance
@@ -58,7 +60,7 @@ Built with TypeScript, React and Vite. The tests run before every update, and th
 
 This is a beta. It has been tested on made-up files, not on real accounts.
 
-- Share splits and mergers, options, bonds and crypto
+- Mergers, spin-offs, options, bonds and crypto
 - Currencies other than euros and US dollars
 - ETFs bought before 2018
 - German company dividends through IBKR are in the result, but not in the tax form lines
@@ -69,7 +71,7 @@ This is a beta. It has been tested on made-up files, not on real accounts.
 For New Zealand:
 
 - Only tax year 2026 (1 April 2025 to 31 March 2026). A 2026 bill would raise the NZ$50,000 limit for later years
-- The file must show every purchase of shares you still held, and none from before April 2020
+- The files must show every purchase of shares you still held, and none from before April 2020
 - Gains from sales are not included when your shares cost NZ$50,000 or less
 - Australian shares, which are often outside the FIF rules, are not picked out
 - When part of a holding is sold, the oldest shares go first in the cost check. Inland Revenue's guide doesn't say which ones should
@@ -79,7 +81,6 @@ The result is an estimate, not tax advice.
 ## Next
 
 - Test with real broker files
-- Read more than one IBKR file, for people who have a file for each year
 
 ## Run it yourself
 
