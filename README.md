@@ -1,4 +1,4 @@
-# Investor Tax Helper
+# Folitax
 
 Two brokers, one German tax result. Now with New Zealand too.
 

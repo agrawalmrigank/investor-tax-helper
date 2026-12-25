@@ -1,6 +1,6 @@
 {
-  "name": "Investor Tax Helper",
-  "short_name": "Tax Helper",
+  "name": "Folitax",
+  "short_name": "Folitax",
   "description": "Work out the tax on your foreign shares. Your files stay on your device.",
   "start_url": "./",
   "scope": "./",

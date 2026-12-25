@@ -43,7 +43,7 @@ export default function App() {
       <header className="top">
         <a className="brand" href="#home">
           <img src="./icon-192.png" alt="" width="32" height="32" />
-          Investor Tax Helper
+          Folitax
         </a>
         <nav>
           {SCREENS.map(({ id, name }) => (
