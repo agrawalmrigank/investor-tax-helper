@@ -4,6 +4,8 @@ Two brokers, one German tax result. Now with New Zealand too.
 
 **[Try the live app](https://agrawalmrigank.github.io/investor-tax-helper/)** and click "Try it with made-up files". You don't need an account.
 
+![The Folitax home page with a share chart and a tax receipt](docs/home.png)
+
 ![The app showing a tax result for two brokers](docs/screenshot.png)
 
 ![The New Zealand page showing which rules apply and the tax left to pay](docs/new-zealand.png)
