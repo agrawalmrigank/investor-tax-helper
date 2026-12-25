@@ -50,7 +50,7 @@ export function Result(props: {
 
   return (
     <>
-      <section className="card">
+      <section className="card result">
         <h2>{headline}</h2>
         <table>
           <tbody>

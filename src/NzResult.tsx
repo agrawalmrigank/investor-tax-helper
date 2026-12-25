@@ -40,7 +40,7 @@ export function NzResult(props: { year: number; result: NewZealandYear }) {
     )
 
   return (
-    <section className="card">
+    <section className="card result">
       <h2>{headline}</h2>
       <p>
         {fif

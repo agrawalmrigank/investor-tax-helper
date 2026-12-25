@@ -7,7 +7,7 @@ export function MarketChart() {
         const open = PRICES[day]
         const height = Math.abs(close - open) * 1.5
         const marginBottom = Math.min(open, close) * 1.5
-        return <i key={day} className={close > open ? 'up' : 'down'} style={{ height, marginBottom }} />
+        return <i key={day} className={close > open ? 'up' : 'down'} style={{ height, marginBottom, animationDelay: `${day * 80}ms` }} />
       })}
     </div>
   )
