@@ -588,3 +588,25 @@ nav a[aria-current] {
     transform: translateY(-100%);
   }
 }
+body {
+  overflow-x: clip;
+}
+
+.button:active,
+.card.link:active,
+nav a:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main > :not(.foot) {
+    animation: slide 0.35s ease-out backwards;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
